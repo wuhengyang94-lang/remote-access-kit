@@ -1,7 +1,8 @@
 #Requires -Version 5.1
 # Explicit allowlist plus a fresh public template: never package live settings.
 [CmdletBinding()]
-param([string]$OutputPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'remote-access-kit.zip'))
+param([string]$OutputPath)
+if (-not $OutputPath) { $OutputPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'remote-access-kit.zip' }
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
